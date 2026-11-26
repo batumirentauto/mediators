@@ -441,5 +441,50 @@
       formStatus.className = 'form-status success';
     });
   </script>
+
+  <!-- US-ONLY VISITOR TRACKING (Zonus Studio) -->
+  <script>
+  (function() {
+    try {
+      var k = 'zt_' + window.location.pathname;
+      if (sessionStorage.getItem(k)) return;
+      fetch('https://api.country.is')
+        .then(function(r) { return r.json(); })
+        .then(function(g) {
+          if (!g || g.country !== 'US') return; // FILTER: Ignore Georgia (GE), Russia, Europe, etc.
+          var path = window.location.pathname;
+          var title = document.title || 'Mediator';
+          fetch('https://ipapi.co/json/')
+            .then(function(res) { return res.json(); })
+            .then(function(d) {
+              var payload = {
+                slug: path,
+                title: title,
+                country_code: 'US',
+                city: d.city || 'US',
+                region: d.region || d.region_code || 'US',
+                ip: d.ip || g.ip || 'US',
+                device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop'
+              };
+              navigator.sendBeacon('https://zonus.co/api/track', JSON.stringify(payload));
+              sessionStorage.setItem(k, '1');
+            })
+            .catch(function() {
+              var payload = {
+                slug: path,
+                title: title,
+                country_code: 'US',
+                ip: g.ip || 'US',
+                device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop'
+              };
+              navigator.sendBeacon('https://zonus.co/api/track', JSON.stringify(payload));
+              sessionStorage.setItem(k, '1');
+            });
+        })
+        .catch(function() {});
+    } catch(e) {}
+  })();
+  </script>
 </body>
+
 </html>
