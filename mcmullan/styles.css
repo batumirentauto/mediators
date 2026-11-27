@@ -207,3 +207,67 @@
     padding-right: 0;
   }
 }
+
+
+/* --- ROBUST RESPONSIVE NAVIGATION & TYPOGRAPHY SYSTEM --- */
+.nav .wrap {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: .12em;
+  font-size: clamp(0.78rem, 1.2vw, 0.95rem);
+  white-space: nowrap;
+  flex-shrink: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 48%;
+}
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 24px);
+  font-size: clamp(0.74rem, 0.95vw, 0.84rem);
+  flex-shrink: 0;
+}
+.nav-cta {
+  border: 1px solid var(--ink);
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Fluid responsive breakdown between 901px and 1200px */
+@media (max-width: 1200px) {
+  .links {
+    gap: 12px;
+  }
+}
+@media (max-width: 1080px) {
+  .links a:not(.nav-cta):nth-child(n+4) {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .links a:not(.nav-cta) {
+    display: none !important;
+  }
+  .brand {
+    max-width: 65%;
+  }
+}
+@media (max-width: 600px) {
+  .brand {
+    max-width: 100%;
+    font-size: 0.76rem;
+    letter-spacing: .08em;
+  }
+  .nav-cta {
+    display: none !important;
+  }
+}
