@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <!-- Gold Metallic Gradients -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5e6b3"/>
+      <stop offset="25%" stop-color="#dfbe72"/>
+      <stop offset="50%" stop-color="#c5a059"/>
+      <stop offset="75%" stop-color="#e8d390"/>
+      <stop offset="100%" stop-color="#9a7830"/>
+    </linearGradient>
+
+    <linearGradient id="goldRimGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9a7830"/>
+      <stop offset="30%" stop-color="#e8d390"/>
+      <stop offset="50%" stop-color="#fdf3cd"/>
+      <stop offset="70%" stop-color="#c5a059"/>
+      <stop offset="100%" stop-color="#806222"/>
+    </linearGradient>
+
+    <radialGradient id="burgundyBackdrop" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#8a1c35"/>
+      <stop offset="55%" stop-color="#611123"/>
+      <stop offset="85%" stop-color="#3c0914"/>
+      <stop offset="100%" stop-color="#24040b"/>
+    </radialGradient>
+
+    <radialGradient id="slateBackdrop" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+
+    <!-- Drop Shadows -->
+    <filter id="insigniaGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    
+    <filter id="monogramShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+
+    <!-- Circular Text Paths -->
+    <!-- Top Arc Path: radius 160 -->
+    <path id="textArcTop" d="M 40,200 A 160,160 0 1,1 360,200" fill="none"/>
+    <!-- Bottom Arc Path: radius 160 (running clockwise from bottom left to bottom right) -->
+    <path id="textArcBottom" d="M 360,200 A 160,160 0 0,1 40,200" fill="none"/>
+  </defs>
+
+  <!-- Base Outer Shadow / Aura -->
+  <circle cx="200" cy="200" r="194" fill="none" stroke="rgba(212,175,55,0.18)" stroke-width="2"/>
+
+  <!-- Outer Beaded / Cog Ring -->
+  <circle cx="200" cy="200" r="190" fill="none" stroke="url(#goldRimGrad)" stroke-width="4" stroke-dasharray="3, 5"/>
+  <circle cx="200" cy="200" r="184" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+
+  <!-- Inscription Collar (Deep Obsidian Band) -->
+  <circle cx="200" cy="200" r="158" fill="url(#slateBackdrop)" stroke="url(#goldRimGrad)" stroke-width="2.5"/>
+
+  <!-- Outer Ring Text (Top Arc) -->
+  <text font-family="'Prata', 'Cinzel', Georgia, serif" font-size="10.8" font-weight="600" fill="url(#goldGrad)" letter-spacing="3.2px">
+    <textPath href="#textArcTop" startOffset="50%" text-anchor="middle">
+      SANTA CLARA SUPERIOR COURT ADR PANEL
+    </textPath>
+  </text>
+
+  <!-- Left & Right Separator Stars -->
+  <g fill="url(#goldGrad)">
+    <!-- Left Star at 9 o'clock -->
+    <polygon points="38,200 42,203 40,208 45,205 48,209 48,204 53,203 49,200 52,196 47,196" transform="translate(-8, 0) scale(0.85) translate(40, -170)"/>
+    <circle cx="36" cy="200" r="3" fill="url(#goldGrad)"/>
+    <circle cx="364" cy="200" r="3" fill="url(#goldGrad)"/>
+  </g>
+
+  <!-- Outer Ring Text (Bottom Arc) -->
+  <text font-family="'Prata', 'Cinzel', Georgia, serif" font-size="10.8" font-weight="600" fill="url(#goldGrad)" letter-spacing="3.4px">
+    <textPath href="#textArcBottom" startOffset="50%" text-anchor="middle">
+      SPECIAL MASTER &amp; NEUTRAL ARBITRATOR
+    </textPath>
+  </text>
+
+  <!-- Inner Beaded Gold Ring -->
+  <circle cx="200" cy="200" r="132" fill="none" stroke="url(#goldRimGrad)" stroke-width="2" stroke-dasharray="2.5, 4"/>
+  <circle cx="200" cy="200" r="126" fill="url(#burgundyBackdrop)" stroke="url(#goldGrad)" stroke-width="3"/>
+
+  <!-- Concentric Sunburst / Ray Guilloché Pattern in Burgundy Center -->
+  <g stroke="rgba(245, 230, 179, 0.12)" stroke-width="1">
+    <line x1="200" y1="78" x2="200" y2="322"/>
+    <line x1="78" y1="200" x2="322" y2="200"/>
+    <line x1="114" y1="114" x2="286" y2="286"/>
+    <line x1="114" y1="286" x2="286" y2="114"/>
+    <line x1="88" y1="153" x2="312" y2="247"/>
+    <line x1="153" y1="88" x2="247" y2="312"/>
+    <line x1="88" y1="247" x2="312" y2="153"/>
+    <line x1="153" y1="312" x2="247" y2="88"/>
+  </g>
+
+  <!-- Inner Ring Subtle Ring Border -->
+  <circle cx="200" cy="200" r="116" fill="none" stroke="rgba(212,175,55,0.25)" stroke-width="1"/>
+
+  <!-- Scales of Justice (Top Center Emblem) -->
+  <g transform="translate(200, 126) scale(0.65)" filter="url(#insigniaGlow)">
+    <!-- Central Pillar -->
+    <path d="M 0,-24 L 0,22" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="-26" r="3.5" fill="url(#goldGrad)"/>
+    <path d="M -8,22 L 8,22" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Balance Beam -->
+    <path d="M -34,-14 L 34,-14" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="0" cy="-14" r="2.5" fill="url(#goldGrad)"/>
+    <!-- Left Pan -->
+    <line x1="-34" y1="-14" x2="-45" y2="4" stroke="url(#goldGrad)" stroke-width="1.2"/>
+    <line x1="-34" y1="-14" x2="-23" y2="4" stroke="url(#goldGrad)" stroke-width="1.2"/>
+    <path d="M -50,4 Q -34,14 -18,4 Z" fill="url(#goldGrad)" opacity="0.9"/>
+    <!-- Right Pan -->
+    <line x1="34" y1="-14" x2="23" y2="4" stroke="url(#goldGrad)" stroke-width="1.2"/>
+    <line x1="34" y1="-14" x2="45" y2="4" stroke="url(#goldGrad)" stroke-width="1.2"/>
+    <path d="M 18,4 Q 34,14 50,4 Z" fill="url(#goldGrad)" opacity="0.9"/>
+  </g>
+
+  <!-- Central Monogram: A · L · G in Prata Roman Serif -->
+  <!-- Subtle decorative laurel branches surrounding monogram base -->
+  <g stroke="url(#goldGrad)" fill="none" stroke-width="1.2" opacity="0.45" transform="translate(0, 10)">
+    <path d="M 140,240 C 130,220 132,195 145,178"/>
+    <path d="M 260,240 C 270,220 268,195 255,178"/>
+    <!-- Leaves -->
+    <circle cx="137" cy="218" r="2" fill="url(#goldGrad)"/>
+    <circle cx="140" cy="198" r="2" fill="url(#goldGrad)"/>
+    <circle cx="147" cy="182" r="2" fill="url(#goldGrad)"/>
+    <circle cx="263" cy="218" r="2" fill="url(#goldGrad)"/>
+    <circle cx="260" cy="198" r="2" fill="url(#goldGrad)"/>
+    <circle cx="253" cy="182" r="2" fill="url(#goldGrad)"/>
+  </g>
+
+  <!-- Monogram Glyph Group with Letterpress Shadow -->
+  <g filter="url(#monogramShadow)" text-anchor="middle">
+    <!-- Center Letter L (prominent / elevated) -->
+    <text x="200" y="218" font-family="'Prata', 'Times New Roman', serif" font-size="64" font-weight="400" fill="url(#goldGrad)" letter-spacing="1px">
+      L
+    </text>
+    <!-- Left Letter A -->
+    <text x="162" y="210" font-family="'Prata', 'Times New Roman', serif" font-size="44" font-weight="400" fill="url(#goldGrad)" opacity="0.92">
+      A
+    </text>
+    <!-- Right Letter G -->
+    <text x="238" y="210" font-family="'Prata', 'Times New Roman', serif" font-size="44" font-weight="400" fill="url(#goldGrad)" opacity="0.92">
+      G
+    </text>
+    <!-- Monogram Interpunct Dots -->
+    <circle cx="178" cy="204" r="2" fill="url(#goldGrad)" opacity="0.8"/>
+    <circle cx="221" cy="204" r="2" fill="url(#goldGrad)" opacity="0.8"/>
+  </g>
+
+  <!-- Ribbon / Banner Under Monogram -->
+  <g transform="translate(200, 246)">
+    <!-- Banner Background Plaque -->
+    <rect x="-84" y="-11" width="168" height="22" rx="4" fill="#0f172a" stroke="url(#goldRimGrad)" stroke-width="1.2"/>
+    <text x="0" y="4" font-family="'Manrope', sans-serif" font-size="8.5" font-weight="700" fill="url(#goldGrad)" letter-spacing="2.2px" text-anchor="middle">
+      EST. 1998 · SILICON VALLEY
+    </text>
+  </g>
+
+  <!-- Quad Star Cluster (Neutrality · Integrity · Expedition · Privacy) -->
+  <g fill="url(#goldGrad)" transform="translate(200, 276)">
+    <!-- Star 1 -->
+    <path d="M -30,-4 L -28,-1 L -25,-1 L -27,1 L -26,4 L -29,2 L -32,4 L -31,1 L -33,-1 L -30,-1 Z"/>
+    <!-- Star 2 -->
+    <path d="M -10,-4 L -8,-1 L -5,-1 L -7,1 L -6,4 L -9,2 L -12,4 L -11,1 L -13,-1 L -10,-1 Z"/>
+    <!-- Star 3 -->
+    <path d="M 10,-4 L 12,-1 L 15,-1 L 13,1 L 14,4 L 11,2 L 8,4 L 9,1 L 7,-1 L 10,-1 Z"/>
+    <!-- Star 4 -->
+    <path d="M 30,-4 L 32,-1 L 35,-1 L 33,1 L 34,4 L 31,2 L 28,4 L 29,1 L 27,-1 L 30,-1 Z"/>
+  </g>
+
+  <!-- Lower Motto -->
+  <text x="200" y="295" font-family="'Manrope', sans-serif" font-size="7.5" font-weight="600" fill="rgba(245, 230, 179, 0.75)" letter-spacing="1.8px" text-anchor="middle">
+    CALIFORNIA BAR #137759 · AV® PREEMINENT™
+  </text>
+</svg>
