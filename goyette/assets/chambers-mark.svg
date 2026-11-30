@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 70" width="240" height="70">
+  <defs>
+    <linearGradient id="goldLinear" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5e6b3"/>
+      <stop offset="50%" stop-color="#c5a059"/>
+      <stop offset="100%" stop-color="#9a7830"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Elegant Frame -->
+  <rect x="2" y="2" width="236" height="66" rx="10" fill="#0b1120" stroke="url(#goldLinear)" stroke-width="1.2"/>
+  <rect x="6" y="6" width="228" height="58" rx="8" fill="none" stroke="rgba(197, 160, 89, 0.25)" stroke-width="0.8"/>
+
+  <!-- Minimalist Scales of Justice Icon (Left) -->
+  <g transform="translate(24, 35) scale(0.65)" stroke="url(#goldLinear)" fill="none">
+    <line x1="0" y1="-20" x2="0" y2="18" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="0" cy="-21" r="2.5" fill="url(#goldLinear)"/>
+    <line x1="-8" y1="18" x2="8" y2="18" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Beam -->
+    <line x1="-24" y1="-10" x2="24" y2="-10" stroke-width="2" stroke-linecap="round"/>
+    <!-- Left Pan -->
+    <line x1="-24" y1="-10" x2="-32" y2="4" stroke-width="1"/>
+    <line x1="-24" y1="-10" x2="-16" y2="4" stroke-width="1"/>
+    <path d="M -36,4 Q -24,12 -12,4 Z" fill="url(#goldLinear)" opacity="0.85"/>
+    <!-- Right Pan -->
+    <line x1="24" y1="-10" x2="16" y2="4" stroke-width="1"/>
+    <line x1="24" y1="-10" x2="32" y2="4" stroke-width="1"/>
+    <path d="M 12,4 Q 24,12 36,4 Z" fill="url(#goldLinear)" opacity="0.85"/>
+  </g>
+
+  <!-- Vertical Divider -->
+  <line x1="68" y1="16" x2="68" y2="54" stroke="rgba(197, 160, 89, 0.35)" stroke-width="1"/>
+
+  <!-- Monogram & Judicial Credentials (Right) -->
+  <text x="82" y="32" font-family="'Prata', Georgia, serif" font-size="20" font-weight="400" fill="url(#goldLinear)" letter-spacing="3px">
+    A · L · G
+  </text>
+  <text x="83" y="47" font-family="'Manrope', sans-serif" font-size="7.2" font-weight="700" fill="rgba(255, 255, 255, 0.75)" letter-spacing="1.4px">
+    SANTA CLARA ADR PANEL #1425
+  </text>
+  <text x="83" y="57" font-family="'Manrope', sans-serif" font-size="6.5" font-weight="600" fill="url(#goldLinear)" letter-spacing="1px">
+    SPECIAL MASTER &amp; NEUTRAL ARBITRATOR
+  </text>
+</svg>

@@ -16,21 +16,21 @@
   <header class="nav">
     <div class="wrap">
       <div class="brand-group">
-        <img src="assets/insignia.svg" class="brand-mini-seal" alt="Судебная печать" width="38" height="38">
+        <div class="brand-mini-mark">ALG</div>
         <div>
           <a class="brand" href="#top" aria-label="ANNE LAWLOR GOYETTE, ESQ. — Главная">ANNE LAWLOR GOYETTE, ESQ.</a>
           <span class="brand-sub">Специальный Мастер · Судебный Рефери · Нейтральный Арбитр</span>
         </div>
       </div>
       <nav class="links" aria-label="Навигация">
-        <a href="#authority">Судебные Полномочия</a>
+        <a href="#authority">Полномочия</a>
         <a href="#jurisdiction">Юрисдикция</a>
-        <a href="#domains">Категории Дел</a>
+        <a href="#domains">Практика</a>
         <a href="#protocol">Регламент</a>
-        <a href="#calendar">Календарь Заседаний</a>
-        <a href="#credentials">Квалификация</a>
-        <a href="#faq">FAQ</a>
-        <a class="nav-cta" href="#calendar">Забронировать Дату</a>
+        <a href="#calendar">Календарь</a>
+        <a href="#credentials" class="nav-secondary">Квалификация</a>
+        <a href="#faq" class="nav-secondary">FAQ</a>
+        <a class="nav-cta" href="#calendar">Забронировать</a>
       </nav>
     </div>
   </header>
@@ -75,8 +75,8 @@
           <!-- Right Column: Architectural Judicial Chambers Card -->
           <div class="hero-visual">
             <div class="chambers-card">
-              <div class="chambers-seal-wrap">
-                <img src="assets/insignia.svg" alt="Судебная печать и монограмма Anne Lawlor Goyette, Esq." width="170" height="170">
+              <div class="chambers-plaque-wrap">
+                <img src="assets/chambers-mark.svg" alt="Chambers of Anne Lawlor Goyette, Esq." width="240" height="70">
               </div>
               <h2 class="chambers-name">CHAMBERS OF ANNE LAWLOR GOYETTE</h2>
               <p class="chambers-title">Court-Appointed Special Master &amp; Neutral Arbitrator</p>
@@ -86,9 +86,24 @@
                 СТАТУС ДОКЕТА: ПРИЕМ СЕССИЙ НА I / II КВАРТАЛ 2027
               </div>
 
-              <p class="chambers-hook-text">
-                Привлекается ведущими судебными юристами Кремниевой Долины и назначается коллегиями судей Северной Калифорнии в процессах, где перегрузка судов и непредсказуемость присяжных несут неприемлемые финансовые риски.
-              </p>
+              <!-- Fast Docket Upcoming Dates Box -->
+              <div class="fast-docket-box">
+                <span class="fast-docket-label">Ближайшие доступные даты в докете</span>
+                <div class="fast-docket-list">
+                  <div class="fast-docket-item" onclick="selectFastDateRu(14, 'января', 2027, 'Полный день: сессия Special Master (9:00 – 17:00 PST)')">
+                    <span class="fast-docket-date">📅 Чт, 14 янв 2027</span>
+                    <span class="fast-docket-type">Сессия Special Master (день)</span>
+                  </div>
+                  <div class="fast-docket-item" onclick="selectFastDateRu(19, 'января', 2027, 'Утренняя медиация: полдня (9:00 – 13:00 PST)')">
+                    <span class="fast-docket-date">📅 Вт, 19 янв 2027</span>
+                    <span class="fast-docket-type">Медиация спора (утро)</span>
+                  </div>
+                  <div class="fast-docket-item" onclick="selectFastDateRu(21, 'января', 2027, 'Слушание судебного рефери по доказательствам (2 часа)')">
+                    <span class="fast-docket-date">📅 Чт, 21 янв 2027</span>
+                    <span class="fast-docket-type">Слушание рефери (2 часа)</span>
+                  </div>
+                </div>
+              </div>
 
               <div class="chambers-badges">
                 <span class="chambers-badge">Рейтинг AV® Preeminent™ 5.0/5.0</span>
@@ -98,7 +113,7 @@
               </div>
 
               <a class="chambers-docket-btn" href="#calendar">
-                <span>Выбрать доступную дату в докете</span>
+                <span>Открыть полный календарь (31 день)</span>
                 <span>↓</span>
               </a>
             </div>
@@ -371,7 +386,7 @@
     <section class="quote-band-chambers">
       <div class="wrap quote-chambers-wrap reveal">
         <div class="quote-seal-display">
-          <img src="assets/insignia.svg" alt="Печать палат Special Master" width="220" height="220">
+          <img src="assets/chambers-mark.svg" alt="Печать палат Special Master" width="220" height="65">
         </div>
         <div class="quote-content">
           <blockquote>
@@ -737,6 +752,32 @@
 
       renderCalendarRu();
       updateSelectedSlotUIRu();
+    }
+
+    function selectFastDateRu(day, monthGenitive, year, sessionType) {
+      selectedDateInfoRu.day = day;
+      selectedDateInfoRu.month = monthGenitive;
+      selectedDateInfoRu.year = year;
+      selectedDateInfoRu.sessionType = sessionType;
+
+      const radios = document.querySelectorAll('input[name="slot_session"]');
+      radios.forEach(r => {
+        if (r.value === sessionType) {
+          r.checked = true;
+          document.querySelectorAll('.session-radio-label').forEach(l => l.classList.remove('active'));
+          r.closest('.session-radio-label').classList.add('active');
+        }
+      });
+
+      renderCalendarRu();
+      updateSelectedSlotUIRu();
+
+      const formEl = document.getElementById('start');
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: 'smooth' });
+        const nameField = document.getElementById('counsel-name');
+        if (nameField) nameField.focus();
+      }
     }
 
     function updateSelectedSlotUIRu() {

@@ -16,7 +16,7 @@
   <header class="nav">
     <div class="wrap">
       <div class="brand-group">
-        <img src="assets/insignia.svg" class="brand-mini-seal" alt="Insignia" width="38" height="38">
+        <div class="brand-mini-mark">ALG</div>
         <div>
           <a class="brand" href="#top" aria-label="ANNE LAWLOR GOYETTE, ESQ. — Home">ANNE LAWLOR GOYETTE, ESQ.</a>
           <span class="brand-sub">Special Master · Discovery Referee · Neutral Panelist</span>
@@ -25,12 +25,12 @@
       <nav class="links" aria-label="Site Navigation">
         <a href="#authority">Authority</a>
         <a href="#jurisdiction">Jurisdiction</a>
-        <a href="#domains">Practice Areas</a>
+        <a href="#domains">Practice</a>
         <a href="#protocol">Process</a>
-        <a href="#calendar">Docket Availability</a>
-        <a href="#credentials">Credentials</a>
-        <a href="#faq">FAQ</a>
-        <a class="nav-cta" href="#calendar">Reserve Docket Date</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#credentials" class="nav-secondary">Credentials</a>
+        <a href="#faq" class="nav-secondary">FAQ</a>
+        <a class="nav-cta" href="#calendar">Reserve Date</a>
       </nav>
     </div>
   </header>
@@ -75,8 +75,8 @@
           <!-- Right Column: Architectural Judicial Chambers Card -->
           <div class="hero-visual">
             <div class="chambers-card">
-              <div class="chambers-seal-wrap">
-                <img src="assets/insignia.svg" alt="Judicial Insignia of Anne Lawlor Goyette, Esq." width="170" height="170">
+              <div class="chambers-plaque-wrap">
+                <img src="assets/chambers-mark.svg" alt="Chambers of Anne Lawlor Goyette, Esq." width="240" height="70">
               </div>
               <h2 class="chambers-name">CHAMBERS OF ANNE LAWLOR GOYETTE</h2>
               <p class="chambers-title">Court-Appointed Special Master &amp; Neutral Arbitrator</p>
@@ -86,9 +86,24 @@
                 DOCKET STATUS: ACCEPTING Q1 / Q2 2027 HEARINGS
               </div>
 
-              <p class="chambers-hook-text">
-                Retained by Silicon Valley corporate litigators and appointed by Northern California Benches for disputes where court congestion or jury unpredictability presents unmanageable exposure.
-              </p>
+              <!-- Fast Docket Upcoming Dates Box -->
+              <div class="fast-docket-box">
+                <span class="fast-docket-label">Upcoming Available Docket Dates</span>
+                <div class="fast-docket-list">
+                  <div class="fast-docket-item" onclick="selectFastDate(14, 'January', 2027, 'Full-Day Special Master Session (9:00 AM – 5:00 PM PST)')">
+                    <span class="fast-docket-date">📅 Thu, Jan 14, 2027</span>
+                    <span class="fast-docket-type">Full-Day Special Master</span>
+                  </div>
+                  <div class="fast-docket-item" onclick="selectFastDate(19, 'January', 2027, 'Half-Day Morning Mediation (9:00 AM – 1:00 PM PST)')">
+                    <span class="fast-docket-date">📅 Tue, Jan 19, 2027</span>
+                    <span class="fast-docket-type">Morning Mediation</span>
+                  </div>
+                  <div class="fast-docket-item" onclick="selectFastDate(21, 'January', 2027, 'Discovery Conference / Motion Hearing (2 Hours)')">
+                    <span class="fast-docket-date">📅 Thu, Jan 21, 2027</span>
+                    <span class="fast-docket-type">Discovery Reference</span>
+                  </div>
+                </div>
+              </div>
 
               <div class="chambers-badges">
                 <span class="chambers-badge">AV® Preeminent™ 5.0/5.0</span>
@@ -98,7 +113,7 @@
               </div>
 
               <a class="chambers-docket-btn" href="#calendar">
-                <span>Select Available Date on Docket</span>
+                <span>Open Full Calendar (31 Days)</span>
                 <span>↓</span>
               </a>
             </div>
@@ -371,7 +386,7 @@
     <section class="quote-band-chambers">
       <div class="wrap quote-chambers-wrap reveal">
         <div class="quote-seal-display">
-          <img src="assets/insignia.svg" alt="Chambers Insignia Seal" width="220" height="220">
+          <img src="assets/chambers-mark.svg" alt="Chambers Mark" width="220" height="65">
         </div>
         <div class="quote-content">
           <blockquote>
@@ -737,6 +752,34 @@
 
       renderCalendar();
       updateSelectedSlotUI();
+    }
+
+    function selectFastDate(day, month, year, sessionType) {
+      selectedDateInfo.day = day;
+      selectedDateInfo.month = month;
+      selectedDateInfo.year = year;
+      selectedDateInfo.sessionType = sessionType;
+
+      // Update active radio in calendar drawer
+      const radios = document.querySelectorAll('input[name="slot_session"]');
+      radios.forEach(r => {
+        if (r.value === sessionType) {
+          r.checked = true;
+          document.querySelectorAll('.session-radio-label').forEach(l => l.classList.remove('active'));
+          r.closest('.session-radio-label').classList.add('active');
+        }
+      });
+
+      renderCalendar();
+      updateSelectedSlotUI();
+
+      // Scroll smoothly to intake form
+      const formEl = document.getElementById('start');
+      if (formEl) {
+        formEl.scrollIntoView({ behavior: 'smooth' });
+        const nameField = document.getElementById('counsel-name');
+        if (nameField) nameField.focus();
+      }
     }
 
     function updateSelectedSlotUI() {
