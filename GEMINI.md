@@ -27,3 +27,17 @@
 ## 4. Verification Before Presentation
 - Always verify external deployment via `curl -sI https://zonus.co/<slug>` and `curl -sI https://zonus.co/<slug>-ru`.
 - Both must return HTTP 307 -> HTTP 200.
+
+## 5. Content Integrity (Zero Fabrication, Zero Boilerplate) — learned from the 182-page audit
+Every statement on a mediator page must be one of: (a) VERIFIED about this exact person, (b) correct public law/procedure for their state, clearly written as law (not as the person's promise), or (c) absent. A block with no real content is REMOVED from the page, never filled.
+
+- **Evidence first**: build each page only from facts traced to the seed record (directory data), the person's NADN biography, their own website, a bar/court-roster profile, or a web source that clearly refers to the SAME person (match city/state/firm/bar number; ignore namesakes). Each profile JSON must carry `audit.verified_facts` = [{fact, source}] for every specific fact shown, plus `removed_claims` and `sections_dropped`.
+- **No invented quotes**: the pull-quote band under the photo is a factual third-person positioning statement built from verified facts (no quotation marks, no first person), unless a real sourced quotation exists.
+- **No invented process or policies**: stages/"how it works", principles/standards, cancellation, fees, response times, availability, languages, office locations, "typically handles", "most frequently", case counts, conflict-check procedures — only if the mediator publishes them (own site/NADN). Published terms may be shown with the rate/terms exactly as published.
+- **No generic blocks**: "court vs mediation" comparisons, process steps, principles and "publications/recognition" cards are shown only when grounded in this person's materials. Otherwise the arrays are empty and the section disappears (renderer skips it; nav adapts). Never pad credentials/recognition cards with statutes, protocols or "Evid. Code" cards.
+- **No hype without a source**: leading, premier, top-rated, renowned, decades of, unparalleled, AV-rated, Super Lawyers etc. require a cited source with year/body.
+- **No placeholder wording**: TBD, TODO, Lorem, "listed as", undefined/null never appear on pages.
+- **Form/CTA copy is neutral**: do not promise conflict checks, scheduling terms or fees in form text unless sourced.
+- **Bilingual parity**: EN and RU carry identical facts; the same sections are present/absent in both.
+- **Pipeline order for new batches**: seed -> research+fact-check in ONE pass (profile written to `profiles_182_audited/`) -> render with `REQUIRE_AUDITED=1` -> `audit_182_sites.py` (includes the content lint) -> multi-viewport browser QA -> deploy. Never render or deploy un-audited profiles.
+- **Persistence**: US-only visit tracking and outreach "sent" state live in Postgres via `/api/track` and `/api/outreach-state`; never store them in container files or only in localStorage.
