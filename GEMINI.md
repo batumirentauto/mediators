@@ -1,6 +1,7 @@
 # Permanent Rules & Quality Standards for Mediator Landing Pages
 
 ## 1. Header & Navigation Rigor (Zero Text Wrapping Rule)
+- **Top-Left Brand Identity & Role Descriptor (Mandatory)**: The top-left `.brand` lockup must ALWAYS display two clean single-line rows: (1) `.brand-name` with the mediator's name/title, and (2) `.brand-sub` with a concise, verified role + primary practice descriptor (<= 52 chars, e.g., EN: `Employment & Wage-and-Hour Mediator`, RU: `Медиатор по трудовым спорам`), so visitors immediately know whose site it is and what disputes they mediate. Both lines must use `white-space: nowrap; overflow: hidden; text-overflow: ellipsis;`.
 - **NO TEXT WRAPPING IN MENU LINKS**: Navigation links (`nav.links a`) must NEVER break text onto two lines. Always apply `white-space: nowrap !important;` to `.links`, `.links a`, and `.nav-cta`.
 - **Concise Link Labels**: Use short, concise labels:
   - English: `Authority`, `Jurisdiction`, `Practice`, `Process`, `Calendar`, `Credentials`, `FAQ`, and `Book Session` / `Reserve Date`.
