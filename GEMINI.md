@@ -43,3 +43,11 @@ Every statement on a mediator page must be one of: (a) VERIFIED about this exact
 - **Bilingual parity**: EN and RU carry identical facts; the same sections are present/absent in both.
 - **Pipeline order for new batches**: seed -> research+fact-check in ONE pass (profile written to `profiles_182_audited/`) -> render with `REQUIRE_AUDITED=1` -> `audit_182_sites.py` (includes the content lint) -> multi-viewport browser QA -> deploy. Never render or deploy un-audited profiles.
 - **Persistence**: US-only visit tracking and outreach "sent" state live in Postgres via `/api/track` and `/api/outreach-state`; never store them in container files or only in localStorage.
+
+## 6. Mandatory Pre-Generation Website Presence & Health Gate (Zero Live-Site Waste)
+Before generating photos, profiles, or landing pages for any mediator batch, ALWAYS run a live HTTP/HTTPS check of every candidate's own/firm website (`audit_172_websites.py` or equivalent):
+- **Check all candidate domains**: `Discovered_Website_URL`, custom email domain (excluding free webmail), and any personal/firm domain matching the mediator's name or firm found during research (ignoring directories like NADN, Justia, Martindale, court rosters, bar directories).
+- **Use real HTTP/2 `curl` (`curl -sLk` / `curl -sILk`), NEVER Python `urllib` alone** — many WordPress/nginx/WAF hosts drop `urllib` connections and cause false `DEAD_OR_PARKED` classifications.
+- **Strict Keep/Exclude Gate**:
+  - **EXCLUDE** any mediator who already has a live, working personal or firm website (HTTP 200 with responsive `viewport` / modern CMS, or WAF-protected live site). Do NOT generate or deploy a page for them; record them in `excluded_live_sites.json`.
+  - **KEEP ONLY** mediators with: (1) **no website** (free email / directory-only), (2) a **dead, parked, or broken** domain (DNS error, 404/500/503, "Coming Soon", "Index of /", PHP error), or (3) a **severely outdated** legacy site (no `viewport` meta, 2000s table layout, tiny/broken HTML).
