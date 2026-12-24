@@ -408,44 +408,113 @@
     });
   </script>
 
-  <!-- US-ONLY VISITOR TRACKING (Zonus Studio) -->
+  
+
+
+  <!-- US-ONLY VISITOR TRACKING v2 (Zonus Studio: Time & Scroll) -->
   <script>
   (function() {
     try {
-      var k = 'zt_' + window.location.pathname;
-      if (sessionStorage.getItem(k)) return;
+      var path = window.location.pathname;
+      var title = document.title || 'Mediator';
+      var device = /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
+      var sid = (Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8));
+      var isUS = false;
+      var sentInit = false;
+      var visibleStart = document.visibilityState === 'hidden' ? null : Date.now();
+      var totalVisibleMs = 0;
+      var maxScroll = 0;
+      var lastSentDur = -1;
+      var lastSentScr = -1;
+
+      function calcScroll() {
+        var doc = document.documentElement;
+        var body = document.body;
+        var scrollTop = window.pageYOffset || doc.scrollTop || body.scrollTop || 0;
+        var scrollH = Math.max(doc.scrollHeight, body.scrollHeight) - window.innerHeight;
+        if (scrollH <= 0) return 100;
+        return Math.min(100, Math.max(0, Math.round((scrollTop / scrollH) * 100)));
+      }
+      function updateScroll() {
+        var s = calcScroll();
+        if (s > maxScroll) maxScroll = s;
+      }
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+
+      function getDurationSec() {
+        var ms = totalVisibleMs + (visibleStart ? (Date.now() - visibleStart) : 0);
+        return Math.max(0, Math.round(ms / 1000));
+      }
+
+      function sendEngagement() {
+        if (!isUS || !sentInit) return;
+        updateScroll();
+        var dur = getDurationSec();
+        if (dur === lastSentDur && maxScroll === lastSentScr) return;
+        lastSentDur = dur;
+        lastSentScr = maxScroll;
+        var payload = {
+          event: 'engagement',
+          session_id: sid,
+          slug: path,
+          country_code: 'US',
+          duration_sec: dur,
+          max_scroll_pct: maxScroll
+        };
+        navigator.sendBeacon('https://zonus.co/api/track', JSON.stringify(payload));
+      }
+
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'hidden') {
+          if (visibleStart) { totalVisibleMs += Date.now() - visibleStart; visibleStart = null; }
+          sendEngagement();
+        } else {
+          visibleStart = Date.now();
+        }
+      });
+      window.addEventListener('pagehide', sendEngagement);
+
       fetch('https://api.country.is')
         .then(function(r) { return r.json(); })
         .then(function(g) {
           if (!g || g.country !== 'US') return;
-          var path = window.location.pathname;
-          var title = document.title || 'Mediator';
+          isUS = true;
           fetch('https://ipapi.co/json/')
             .then(function(res) { return res.json(); })
             .then(function(d) {
               var payload = {
+                session_id: sid,
                 slug: path,
                 title: title,
                 country_code: 'US',
                 city: d.city || 'US',
                 region: d.region || d.region_code || 'US',
                 ip: d.ip || g.ip || 'US',
-                device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop'
+                device: device,
+                duration_sec: getDurationSec(),
+                max_scroll_pct: maxScroll
               };
               navigator.sendBeacon('https://zonus.co/api/track', JSON.stringify(payload));
-              sessionStorage.setItem(k, '1');
+              sentInit = true;
             })
             .catch(function() {
               var payload = {
+                session_id: sid,
                 slug: path,
                 title: title,
                 country_code: 'US',
                 ip: g.ip || 'US',
-                device: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop'
+                device: device,
+                duration_sec: getDurationSec(),
+                max_scroll_pct: maxScroll
               };
               navigator.sendBeacon('https://zonus.co/api/track', JSON.stringify(payload));
-              sessionStorage.setItem(k, '1');
+              sentInit = true;
             });
+          setTimeout(sendEngagement, 15000);
+          setTimeout(sendEngagement, 45000);
+          setTimeout(sendEngagement, 120000);
         })
         .catch(function() {});
     } catch(e) {}
